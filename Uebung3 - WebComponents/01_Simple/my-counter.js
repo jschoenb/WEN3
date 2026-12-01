@@ -24,10 +24,10 @@ export class MyCounter extends HTMLElement {
         this.count++;
         this.button.textContent = `Count: ${this.count}`;
 
-        this.dispatchEvent(new CustomEvent("counter-changed",{
+        this.button.dispatchEvent(new CustomEvent("counter-changed",{
             detail: { count: this.count },
-            bubbles: false,
-            composed: false
+            bubbles: true,
+            composed: true
         }))
     }
 }
