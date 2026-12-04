@@ -19,10 +19,19 @@ export class TodoController {
 
     if (list) {
       //TODO: Model mit der View verbinden
+      list.model = this.#model;
     }
 
     form?.addEventListener('submit', (e) => {
-      //TODO
+      e.preventDefault();
+      const titleText = title.value.trim();
+      if(!titleText){
+        console.error("Sie müssen einen Titel eingeben!");
+      } else {
+        this.#model.add(titleText, description.value.trim());
+        form.reset();
+        title.focus();
+      }
     });
   }
 }

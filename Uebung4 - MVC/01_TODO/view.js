@@ -8,7 +8,12 @@ export class TodoItem extends HTMLElement {
 
   constructor() {
     super();
-    //TODO
+    this.attachShadow({mode:'open'}).append(cloneTemplate('todo-item-template'));
+    this.#refs = {
+      title: this.shadowRoot.querySelector('.title'),
+      description: this.shadowRoot.querySelector('.description'),
+      check: this.shadowRoot.querySelector('.check'),
+    }
   }
 
   connectedCallback() {
@@ -33,7 +38,10 @@ export class TodoItem extends HTMLElement {
 
   // textContent statt innerHTML: kein HTML aus Benutzereingaben wird ausgeführt
   #render() {
-    //TODO
+    const { title, description, complete } = this.#task;
+    this.#refs.title.textContent = title;
+    this.#refs.description.textContent = description;
+    this.#refs.check.checked = complete;
   }
 }
 
@@ -48,7 +56,11 @@ export class TodoList extends HTMLElement {
 
   constructor() {
     super();
-    //TODO
+    this.attachShadow({mode:'open'}).append(cloneTemplate('todo-list-template'));
+    this.#refs = {
+        list: this.shadowRoot.querySelector('.list'),
+        empty: this.shadowRoot.querySelector('.empty')
+    }
   }
 
   // Das Model wird von außen (Controller) hineingegeben: die View kennt kein Singleton
@@ -71,19 +83,42 @@ export class TodoList extends HTMLElement {
   }
 
   #bind() {
-    //TODO
+    this.#listeners = {
+      'task-added' : (e)=> this.#add(e.detail.task),
+    }
+    for(const [type, listener] of Object.entries(this.#listeners)){
+        this.#model.addEventListener(type, listener);
+    }
+    //this.addCb= (e)=> this.#add(e.detail.task.id)
+    //this.#model.addEventListener('task-adde',this.addCb );
+    this.#renderAll();
   }
 
   #unbind() {
-    //TODO
+    //this.#model.removeEventListener('task-added', this.addCb);
+    if(!this.#model || !this.#listeners) return;
+    for(const [type, listener] of Object.entries(this.#listeners)){
+      this.#model.removeEventListener(type, listener);
+    }
+    this.#listeners = null;
   }
 
   #renderAll() {
-    //TODO
+
+    this.#refs.list.replaceChildren(...this.#model.getAll().map(task => this.#createItem(task)));
+    //Was macht die Zeile genau? Erkläre mir alles Schritt für Schritt.
+    //1. this.#model.getAll() ruft die Methode getAll() des Modells auf, die eine Kopie aller Todos als Array zurückgibt.
+    //2. .map(task => this.#createItem(task)) erstellt für jedes Todo im Array ein neues <todo-item>-Element, indem es die Methode #createItem aufruft.
+    //3. ... (Spread-Operator) entpackt das resultierende Array von <todo-item>-Elementen in einzelne Argumente.
+    //4. this.#refs.list.replaceChildren(...) ersetzt alle aktuellen Kinder des Listenelements durch die neuen <todo-item>-Elemente, die für jedes Todo im Model erstellt werden.
+    // Sie ersetzt alle Kinder des Listenelements durch neue <todo-item>-Elemente, die für jedes Todo im Model erstellt werden.
+    this.#updateEmptyState();
   }
 
   #createItem(task) {
-    //TODO
+    const item = document.createElement('todo-item');
+    item.task = task;
+    return item;
   }
 
   #find(id) {
