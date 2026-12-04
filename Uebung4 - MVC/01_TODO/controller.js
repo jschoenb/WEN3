@@ -18,11 +18,16 @@ export class TodoController {
     const list = document.querySelector('todo-list');
 
     if (list) {
-      //TODO: Model mit der View verbinden
+      list.model = this.#model;
     }
 
     form?.addEventListener('submit', (e) => {
-      //TODO
+      e.preventDefault();
+      const titleText = title.value.trim();
+      if(!titleText) return;
+      this.#model.add(titleText, description.value.trim());
+      form.reset();
+      title.focus();
     });
   }
 }

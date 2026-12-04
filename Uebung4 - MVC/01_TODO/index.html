@@ -65,7 +65,14 @@
       }
       .delete:hover { color: var(--danger); }
     </style>
-    <!--TODO-->
+    <div class="item">
+      <input type="checkbox" class="check" id="check">
+      <label class="body" for="check">
+        <span class="title"></span>
+        <span class="description"></span>
+      </label>
+      <button type="button" class="delete">&times;</button>
+    </div>
   </template>
 
   <template id="todo-list-template">
@@ -76,7 +83,8 @@
         border: 1px dashed var(--line); border-radius: var(--radius);
       }
     </style>
-    <!--TODO-->
+    <div class="list"></div>
+    <p class="empty">No tasks yet. Add one above!</p>
   </template>
 
   <script type="module" src="main.js"></script>

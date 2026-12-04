@@ -24,7 +24,28 @@
   -->
   <template id="profile-card-template">
     <style>
+      :host {
+        display: block;
+        font-family: sans-serif;
+      }
+      .card {
+        border: 1px solid #4e1818;
+        padding: 1rem;
+        margin: 1rem;
+        border-radius: 6px;
+      }
+      h2 {
+        margin: 0 0 .5rem; font-size: 1.1rem;
+      }
+      .role {
+        margin: 0 0 .5rem; opacity: .7;
+      }
     </style>
+    <article class="card">
+      <h2 class="name"></h2>
+      <p class="role"></p>
+      <slot>Keine Beschreibung vorhanden</slot>
+    </article>
   </template>
 
   <!-- Die Komponente wird wie ein normales HTML-Element benutzt -->

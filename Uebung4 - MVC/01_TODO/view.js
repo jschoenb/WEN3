@@ -8,7 +8,7 @@ export class TodoItem extends HTMLElement {
 
   constructor() {
     super();
-    //TODO
+    this.attachShadow({ mode: 'open' }).append(cloneTemplate('todo-item-template'));
   }
 
   connectedCallback() {
@@ -33,7 +33,12 @@ export class TodoItem extends HTMLElement {
 
   // textContent statt innerHTML: kein HTML aus Benutzereingaben wird ausgeführt
   #render() {
-    //TODO
+    const {title, description, complete} = this.#task;
+    console.log(title);
+    this.shadowRoot.querySelector('.title').textContent = title;
+    this.shadowRoot.querySelector('.description').textContent = description;
+    const check = this.shadowRoot.querySelector('.check');
+    check.checked = complete;
   }
 }
 
@@ -48,7 +53,12 @@ export class TodoList extends HTMLElement {
 
   constructor() {
     super();
-    //TODO
+    this.attachShadow({ mode: 'open' });
+    this.shadowRoot.append(cloneTemplate('todo-list-template'));
+    this.#refs = {
+      list: this.shadowRoot.querySelector('.list'),
+      empty: this.shadowRoot.querySelector('.empty')
+    };
   }
 
   // Das Model wird von außen (Controller) hineingegeben: die View kennt kein Singleton
@@ -71,19 +81,45 @@ export class TodoList extends HTMLElement {
   }
 
   #bind() {
-    //TODO
+    this.#listeners = {
+      'task-added': (e) => this.#add(e.detail.task),
+    }
+    for (const [type, listener] of Object.entries(this.#listeners)) {
+      this.#model.addEventListener(type, listener);
+    }
+    this.#renderAll();
   }
 
   #unbind() {
-    //TODO
+    if(!this.#model || this.#listeners) return;
+    for (const [type, listener] of Object.entries(this.#listeners)) {
+      this.#model.removeEventListener(type, listener);
+    }
   }
 
   #renderAll() {
-    //TODO
+    this.#refs.list.replaceChildren(...this.#model.getAll().map(task=>this.#createItem(task)));
+    this.#updateEmptyState();
+    //Erklärung für die obige Zeile:
+    //1. this.#model.getAll() holt alle Todos als Array
+    //2. .map(task => this.#createItem(task)) erstellt für jedes Todo ein <todo-item> Element
+    //3. ... (Spread-Operator) entpackt das Array in einzelne Elemente
+    //4. this.#refs.list.replaceChildren(...) ersetzt den Inhalt der Liste mit den neuen <todo-item> Elementen
+    /*let newTasks = this.#model.getAll();
+    let newItems = [];
+    for(let task of newTasks){
+      newItems.push(this.#createItem(task));
+    }
+    this.#refs.list.replaceChildren();
+    for(let item of newItems){
+        this.#refs.list.append(item);
+    }*/
   }
 
   #createItem(task) {
-    //TODO
+    const item = document.createElement('todo-item');
+    item.task = task;
+    return item;
   }
 
   #find(id) {

@@ -6,7 +6,7 @@ const STORAGE_KEY = 'todo-app.todos.v1';
  * Model: hält die Todos, speichert sie in localStorage und meldet Änderungen per Event.
  * Events: task-added | task-removed | task-updated, jeweils mit detail.task (ein Todo).
  */
-export class TodoModel extends EventTarget {
+ class TodoModel extends EventTarget {
   #todos = new Map();
   #storageKey;
 
@@ -18,11 +18,13 @@ export class TodoModel extends EventTarget {
 
   // Kopie als Array: die interne Map bleibt gekapselt
   getAll() {
-    //TODO
+    return [...this.#todos.values()]
   }
 
   add(title, description = '') {
-    //TODO
+    const item = new Todo({ title, description });
+    this.#todos.set(item.id,item);
+    this.#commit('task-added', item);
   }
 
   remove(id) {
