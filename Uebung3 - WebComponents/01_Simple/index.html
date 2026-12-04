@@ -3,12 +3,20 @@
 <head>
     <meta charset="UTF-8" />
     <title>Web Component Basic</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <h1>Basic WebComponent</h1>
 
 <!--TODO create two instances of the my-counter component-->
+<div id="counter-container">
+    <my-counter>
+        <span slot="extra">Klicks zählen</span>
+        <b>Click me!</b>
+    </my-counter>
+</div>
 
 <script type="module" src="my-counter.js"></script>
+<script type="module" src="main.js"></script>
 </body>
 </html>

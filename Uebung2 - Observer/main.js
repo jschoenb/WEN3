@@ -21,6 +21,7 @@ window.onload = function(){
     p1.register(newsletter);
 
     newsletter.send("Erste Nachricht von unserem KWM Newsletter!");
+    p1.deregister(newsletter);
     newsletter.send("Frohe Weihnachten und ein gutes neues Jahr!");
 }
 

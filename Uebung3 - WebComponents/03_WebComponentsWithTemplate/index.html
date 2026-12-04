@@ -10,8 +10,7 @@
     defer: Die Skripte laden parallel, laufen aber erst nach dem Parsen des HTML,
     und zwar in der angegebenen Reihenfolge. Das <template> existiert dann garantiert.
   -->
-  <script src="profile-card.js" defer></script>
-  <script src="main.js" defer></script>
+
 </head>
 <body>
 
@@ -24,7 +23,25 @@
   -->
   <template id="profile-card-template">
     <style>
+      :host {
+        display: block;
+        margin: 1rem 0;
+      }
+      h2 {
+        margin: 0; font-size: 1.5rem;
+      }
+      .role {margin: 0 0 0.5rem; opacity: .7;}
+      .card {
+        border: 1px solid #8884;
+        border-radius: 6px;
+        padding: 1rem;
+      }
     </style>
+    <article class="card">
+      <h2 class="name"></h2>
+      <p class="role"></p>
+      <slot>Keine Beschreibung vorhanden</slot>
+    </article>
   </template>
 
   <!-- Die Komponente wird wie ein normales HTML-Element benutzt -->
@@ -42,6 +59,7 @@
   </section>
 
   <button id="add">Neue Karte hinzufügen</button>
-
+  <script src="profile-card.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
